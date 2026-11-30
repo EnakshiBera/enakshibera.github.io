@@ -323,14 +323,15 @@ nav {
 
 @media (max-width: 620px) {
   .background-grid { grid-template-columns: minmax(0, 1fr); }
-  .background-page .page-title { font-size: 2rem; }
-}
-
-@media (max-width: 620px) {
+  .background-page .page-title {
+    font-size: clamp(1.7rem, 7vw, 2rem);
+    line-height: 1.15;
+  }
   .home-body { flex-direction: column; }
   .home-photo { width: 100%; }
   nav { padding: 0.8rem 1.2rem; flex-wrap: wrap; gap: 0.3rem 0.85rem; }
-  .nav-links { flex-wrap: wrap; }
+  .nav-links { flex-wrap: wrap; gap: 0.2rem 0.45rem; }
+  .nav-links .dot, .nav-links .nav-sep { display: none; }
   .page-wrap { padding: 2rem 1.2rem; }
 }
 
