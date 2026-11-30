@@ -5,6 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Data | Enakshi Bera</title>
   <link rel="stylesheet" href="style.css?v=background">
+  <style>
+    #ccs { scroll-margin-top: 8rem; }
+    #ccs > summary { list-style: none; }
+    #ccs > summary::-webkit-details-marker { display: none; }
+    #ccs[open] > .accordion-body { display: block; }
+    #ccs[open] .accordion-arrow { transform: rotate(180deg); }
+    #ccs h2 {
+      color: var(--text);
+      font-size: 1.05rem;
+      margin-top: 0.9rem;
+    }
+    #ccs ol { padding-left: 1.3rem; }
+    #ccs li + li { margin-top: 0.35rem; }
+    #ccs .accordion-body a {
+      display: inline;
+      font-size: inherit;
+      margin: 0;
+      text-decoration: underline;
+      text-underline-offset: 0.12em;
+    }
+  </style>
 </head>
 <body>
 
@@ -35,18 +56,42 @@
     This page is updated as projects develop.
   </p>
 
-  <div class="accordion-item">
-    <div class="accordion-header" onclick="toggle(this)">
-      <div class="accordion-title">
-        CCS
-        <span class="paper-conf">Details coming soon</span>
-      </div>
-      <span class="accordion-arrow">&#8964;</span>
-    </div>
+  <details id="ccs" class="accordion-item" open>
+    <summary class="accordion-header">
+      <span class="accordion-title">
+        District-linked Cost of Cultivation Survey (CCS) data for India
+        <span class="paper-conf">Download guide and district-linking methods</span>
+      </span>
+      <span class="accordion-arrow" aria-hidden="true">&#8964;</span>
+    </summary>
     <div class="accordion-body">
-      Description and access link coming soon.
+      <p>I link plot records from India&rsquo;s Cost of Cultivation Survey to districts
+        using the Directorate of Economics and Statistics (DES) sampling lists.</p>
+
+      <h2>Download and link the files</h2>
+      <ol>
+        <li>Choose an agricultural year in the
+          <a href="https://desagri.gov.in/document-report-category/plot-wise-summary-data-archive/" target="_blank" rel="noopener noreferrer">official plot-file archive</a>
+          and download its plot files.</li>
+        <li>Find the corresponding three-year block in the
+          <a href="https://desagri.gov.in/document-report-category/selected-zone-tehsil-district-block-year-wise-archive/" target="_blank" rel="noopener noreferrer">official survey-block lists</a>.
+          Use that block&rsquo;s list because tehsil codes can be reused across blocks.</li>
+        <li>Match the plot files to the list by survey block, survey-state grouping, and tehsil code.
+          Use the zone code to check the match. After adding district identifiers, group the linked
+          records by district, crop, and agricultural year.</li>
+      </ol>
+
+      <h2>Worked example</h2>
+      <p>A 2017&ndash;18 record from Andhra Pradesh with tehsil code 3 belongs to the
+        2017&ndash;20 block. In that block&rsquo;s list, the code refers to Therlam tehsil in
+        Vizianagaram district.</p>
+
+      <h2>Panel coverage</h2>
+      <p>The linked panel contains 25,525 district-by-crop-by-year observations across 509 districts
+        from 2008&ndash;09 through the partial 2021&ndash;22 release. The figures describe the farms
+        sampled by the survey, and sample coverage varies across districts.</p>
     </div>
-  </div>
+  </details>
 
   <div class="accordion-item">
     <div class="accordion-header" onclick="toggle(this)">
