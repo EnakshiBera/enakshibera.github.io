@@ -6,11 +6,11 @@
   <title>Data | Enakshi Bera</title>
   <link rel="stylesheet" href="style.css?v=background">
   <style>
-    #ccs { scroll-margin-top: 8rem; }
-    #ccs > summary { list-style: none; }
-    #ccs > summary::-webkit-details-marker { display: none; }
-    #ccs[open] > .accordion-body { display: block; }
-    #ccs[open] .accordion-arrow { transform: rotate(180deg); }
+    .data-source { scroll-margin-top: 8rem; }
+    .data-source > summary { list-style: none; }
+    .data-source > summary::-webkit-details-marker { display: none; }
+    .data-source[open] > .accordion-body { display: block; }
+    .data-source[open] .accordion-arrow { transform: rotate(180deg); }
     #ccs h2 {
       color: var(--text);
       font-size: 1.05rem;
@@ -18,7 +18,9 @@
     }
     #ccs ol { padding-left: 1.3rem; }
     #ccs li + li { margin-top: 0.35rem; }
-    #ccs .accordion-body a {
+    .data-source .accordion-body { font-size: 1rem; }
+    .data-source .accordion-body p + p { margin-top: 0.7rem; }
+    .data-source .accordion-body a {
       display: inline;
       font-size: inherit;
       margin: 0;
@@ -52,11 +54,10 @@
   <div class="page-rule"></div>
 
   <p style="font-size:0.97rem; color:#5a5a5a; margin-bottom:2rem;">
-    Below are the primary data sources used in my research.
-    This page is updated as projects develop.
+    These are the main datasets and measures I use in my research.
   </p>
 
-  <details id="ccs" class="accordion-item" open>
+  <details id="ccs" class="accordion-item data-source" open>
     <summary class="accordion-header">
       <span class="accordion-title">
         District-linked Cost of Cultivation Survey (CCS) data for India
@@ -93,106 +94,60 @@
     </div>
   </details>
 
-  <div class="accordion-item">
-    <div class="accordion-header" onclick="toggle(this)">
-      <div class="accordion-title">
-        SHRUG &ndash; Socioeconomic High-resolution Rural-Urban Geographic Dataset for India
-        <span class="paper-conf">Asher, Lunt, Matsuura &amp; Novosad &middot; Dartmouth College</span>
-      </div>
-      <span class="accordion-arrow">&#8964;</span>
-    </div>
+  <details id="gaez" class="accordion-item data-source">
+    <summary class="accordion-header">
+      <span class="accordion-title">
+        Global Agro-Ecological Zones (GAEZ v4)
+        <span class="paper-conf">FAO and IIASA</span>
+      </span>
+      <span class="accordion-arrow" aria-hidden="true">&#8964;</span>
+    </summary>
     <div class="accordion-body">
-      The most comprehensive publicly available dataset for Indian subnational research.
-      Covers every village and town in India &ndash; approximately 600,000 locations &ndash;
-      harmonized across Census years 1991, 2001, and 2011 using a consistent
-      geographic identifier (SHRID) that allows merging across data sources
-      despite boundary changes.
-      <br><br>
-      Includes: night lights (economic activity proxy), forest cover, PM2.5 pollution,
-      elevation and ruggedness, elections data, RBI branch data, Facebook wealth index,
-      and population Census variables.
-      <br><br>
-      <a href="https://www.devdatalab.org/shrug" target="_blank">Access SHRUG &rarr;</a>
+      <p>I aggregate GAEZ v4 Theme 3 rainfed potential yields to the district and crop level.
+        The layers use the 1961&ndash;1990 climate baseline under low- and high-input
+        assumptions. I use these measures to account for differences in crop-growing potential
+        across districts.</p>
+      <p><a href="https://gaez.fao.org/" target="_blank" rel="noopener noreferrer">Explore the GAEZ v4 data portal</a></p>
     </div>
-  </div>
+  </details>
 
-  <div class="accordion-item">
-    <div class="accordion-header" onclick="toggle(this)">
-      <div class="accordion-title">
-        ICRISAT DLD &ndash; District Level Database for Indian Agriculture
-        <span class="paper-conf">ICRISAT &middot; International Crops Research Institute</span>
-      </div>
-      <span class="accordion-arrow">&#8964;</span>
-    </div>
+  <details id="osrm" class="accordion-item data-source">
+    <summary class="accordion-header">
+      <span class="accordion-title">
+        Historical road access in India (OSRM)
+        <span class="paper-conf">District travel times to fertilizer import ports and urea plants</span>
+      </span>
+      <span class="accordion-arrow" aria-hidden="true">&#8964;</span>
+    </summary>
     <div class="accordion-body">
-      A comprehensive one-stop shop for data on India's rural sector at the
-      district level, covering agricultural production, inputs, and allied sectors.
-      Includes interactive maps and spatial visualization tools.
-      <br><br>
-      <a href="http://data.icrisat.org/dld/" target="_blank">Access DLD &rarr;</a>
-      &ensp;
-      <a href="http://data.icrisat.org/dld/src/districtprofile.html" target="_blank">Interactive Maps &rarr;</a>
-      &ensp;
-      <a href="http://data.icrisat.org/dld/src/Spatialmap.html" target="_blank">Spatial Maps &rarr;</a>
+      <p>I use the Open Source Routing Machine (OSRM) to calculate driving times and road distances
+        from district centroids to fertilizer import ports and urea plants. The historical routes use
+        Geofabrik&rsquo;s January 2015 and January 2020 OpenStreetMap extracts for India.</p>
+      <p>The 2015 network provides a fixed road-access measure for my fertilizer research. I also
+        compare port access across the two historical snapshots and a 2026 benchmark from the
+        public OSRM server.</p>
+      <p><a href="https://download.geofabrik.de/asia/india/index.html" target="_blank" rel="noopener noreferrer">Geofabrik India road-network extracts</a>
+        &middot; <a href="https://project-osrm.org/docs/" target="_blank" rel="noopener noreferrer">OSRM documentation</a>
+        &middot; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">&copy; OpenStreetMap contributors</a></p>
     </div>
-  </div>
+  </details>
 
-  <div class="accordion-item">
-    <div class="accordion-header" onclick="toggle(this)">
-      <div class="accordion-title">
-        Geofabrik &ndash; OpenStreetMap Data Extracts
-      </div>
-      <span class="accordion-arrow">&#8964;</span>
-    </div>
+  <details id="icrisat" class="accordion-item data-source">
+    <summary class="accordion-header">
+      <span class="accordion-title">
+        ICRISAT District Level Database (DLD)
+        <span class="paper-conf">International Crops Research Institute for the Semi-Arid Tropics</span>
+      </span>
+      <span class="accordion-arrow" aria-hidden="true">&#8964;</span>
+    </summary>
     <div class="accordion-body">
-      Provides freely downloadable OpenStreetMap data extracts by region,
-      used for road network and transport infrastructure analysis.
-      <br><br>
-      <a href="https://www.geofabrik.de/data/download.html" target="_blank">Access Geofabrik &rarr;</a>
+      <p>I use historical district-level crop yields, fertilizer consumption, and farm-harvest prices
+        to build comparison measures for the CCS analysis.</p>
+      <p><a href="https://data.icrisat.org/dld/" target="_blank" rel="noopener noreferrer">Access the ICRISAT District Level Database</a></p>
     </div>
-  </div>
-
-  <div class="accordion-item">
-    <div class="accordion-header" onclick="toggle(this)">
-      <div class="accordion-title">
-        Climatology Lab &ndash; Climate and Weather Datasets
-      </div>
-      <span class="accordion-arrow">&#8964;</span>
-    </div>
-    <div class="accordion-body">
-      Provides high-resolution gridded climate datasets including temperature,
-      precipitation, and drought indices &ndash; useful for studying weather shocks
-      and agricultural outcomes.
-      <br><br>
-      <a href="https://www.climatologylab.org/datasets.html" target="_blank">Access Climatology Lab &rarr;</a>
-    </div>
-  </div>
-
-  <div class="accordion-item">
-    <div class="accordion-header" onclick="toggle(this)">
-      <div class="accordion-title">
-        CEDA &ndash; Daily Food Price Index
-        <span class="paper-conf">Centre for Economic Data and Analysis &middot; Ashoka University</span>
-      </div>
-      <span class="accordion-arrow">&#8964;</span>
-    </div>
-    <div class="accordion-body">
-      Daily Food Price Index data compiled by the Centre for Economic Data
-      and Analysis (CEDA) at Ashoka University, tracking food price movements
-      across India.
-      <br><br>
-      <a href="https://ceda.ashoka.edu.in/daily-food-price-index-by-ceda/" target="_blank">Access CEDA &rarr;</a>
-    </div>
-  </div>
+  </details>
 
 </div>
 
-<script>
-function toggle(header) {
-  const item = header.parentElement;
-  item.classList.toggle('open');
-}
-</script>
-
 </body>
-        </html>
+</html>
