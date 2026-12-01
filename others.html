@@ -5,6 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Others | Enakshi Bera</title>
   <link rel="stylesheet" href="style.css?v=background">
+  <style>
+    .movie-recommendations > summary { list-style: none; }
+    .movie-recommendations > summary::-webkit-details-marker { display: none; }
+    .movie-recommendations[open] > .accordion-body { display: block; }
+    .movie-recommendations[open] .accordion-arrow { transform: rotate(180deg); }
+    #movie-recommendations { scroll-margin-top: 7rem; font-size: 1rem; }
+    #movie-recommendations > section + section {
+      border-top: 1px solid var(--border);
+      margin-top: 1.35rem;
+      padding-top: 1rem;
+    }
+    #movie-recommendations h2 {
+      color: var(--text);
+      font-size: 1.2rem;
+      margin-bottom: 0.45rem;
+    }
+    .movie-list { list-style: none; }
+    .movie-list li + li { margin-top: 0.8rem; }
+    .movie-list strong { color: var(--text); }
+    .movie-meta { font-size: 0.95rem; }
+    .movie-genre-note { margin-bottom: 0.55rem; }
+    .movie-outro { margin-top: 1.25rem; font-style: italic; }
+  </style>
 </head>
 <body>
 
@@ -53,54 +76,117 @@
   </div>
 
   <!-- MOVIE RECOMMENDATIONS -->
-  <div class="accordion-item">
-    <div class="accordion-header" onclick="toggle(this)">
-      <div class="accordion-title">
-        Movie Recommendations
+  <details class="accordion-item movie-recommendations">
+    <summary class="accordion-header">
+      <span class="accordion-title">
+        Movie &amp; TV Recommendations
         <span class="paper-conf">A personal list &mdash; updated occasionally</span>
-      </div>
-      <span class="accordion-arrow">&#8964;</span>
+      </span>
+      <span class="accordion-arrow" aria-hidden="true">&#8964;</span>
+    </summary>
+    <div id="movie-recommendations" class="accordion-body">
+      <section>
+        <h2>Drama</h2>
+        <ul class="movie-list" role="list">
+          <li>
+            <strong>The Lunchbox</strong> (2013) <span class="movie-meta">&middot; Hindi &middot; Drama</span>
+            <p>A mistaken lunchbox delivery leads to an unlikely correspondence between a lonely housewife and a widower in Mumbai. Quietly beautiful.</p>
+          </li>
+          <li>
+            <strong>Piku</strong> (2015) <span class="movie-meta">&middot; Hindi &middot; Drama / Comedy</span>
+            <p>A warm, funny film about a working woman navigating life with her eccentric aging father. One of the best Hindi films of the decade.</p>
+          </li>
+          <li>
+            <strong>The White Tiger</strong> (2021) <span class="movie-meta">&middot; English &middot; Drama</span>
+            <p>A darkly funny and sharp look at class mobility and corruption in India. Based on Aravind Adiga's Booker Prize-winning novel.</p>
+          </li>
+          <li>
+            <strong>Little Women</strong> (2019) <span class="movie-meta">&middot; English &middot; Period drama</span>
+            <p>Greta Gerwig follows the four March sisters as they grow up and figure out what they want from life.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Sci-fi, fantasy &amp; mystery</h2>
+        <ul class="movie-list" role="list">
+          <li>
+            <strong>Dark</strong> (2017) <span class="movie-meta">&middot; German &middot; Sci-fi mystery series</span>
+            <p>A child's disappearance in a small German town brings four families' secrets to light and sets off a mystery that spans generations.</p>
+          </li>
+          <li>
+            <strong>From</strong> (2022) <span class="movie-meta">&middot; English &middot; Sci-fi horror series</span>
+            <p>Travelers get trapped in a town where every road leads back and dangerous creatures emerge after dark.</p>
+          </li>
+          <li>
+            <strong>Manifest</strong> (2018) <span class="movie-meta">&middot; English &middot; Supernatural mystery series</span>
+            <p>The passengers of Flight 828 land to find that years have passed since takeoff, even though the flight felt ordinary to them.</p>
+          </li>
+          <li>
+            <strong>Poor Things</strong> (2023) <span class="movie-meta">&middot; English &middot; Fantasy / Dark comedy</span>
+            <p>Brought back to life by an eccentric scientist, Bella Baxter sets off to discover the world and make her own choices.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Romance &amp; romantic comedy</h2>
+        <ul class="movie-list" role="list">
+          <li>
+            <strong>Irish Wish</strong> (2024) <span class="movie-meta">&middot; English &middot; Romantic comedy</span>
+            <p>A bridesmaid in Ireland makes a wish and wakes up as the bride-to-be.</p>
+          </li>
+          <li>
+            <strong>Anyone But You</strong> (2023) <span class="movie-meta">&middot; English &middot; Romantic comedy</span>
+            <p>After a first date goes sour, Bea and Ben reunite at an Australian wedding and pretend they're together.</p>
+          </li>
+          <li>
+            <strong>Meet Cute</strong> (2022) <span class="movie-meta">&middot; English &middot; Sci-fi romantic comedy</span>
+            <p>A time machine gives Sheila the chance to redo her first date, and she keeps going back to see what she can change.</p>
+          </li>
+          <li>
+            <strong>We Live in Time</strong> (2024) <span class="movie-meta">&middot; English &middot; Romantic drama</span>
+            <p>A chance meeting begins a relationship told in moments from different years of the couple's life together.</p>
+          </li>
+          <li>
+            <strong>La La Land</strong> (2016) <span class="movie-meta">&middot; English &middot; Romantic musical</span>
+            <p>An aspiring actress and a jazz pianist fall for each other while trying to build careers in Los Angeles.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Christmas movies</h2>
+        <p class="movie-genre-note">I love Christmas movies.</p>
+        <ul class="movie-list" role="list">
+          <li>
+            <strong>Last Christmas</strong> (2019) <span class="movie-meta">&middot; English &middot; Christmas romance</span>
+            <p>Kate, who works in a year-round Christmas shop in London, meets Tom as the holidays approach.</p>
+          </li>
+          <li>
+            <strong>Our Little Secret</strong> (2024) <span class="movie-meta">&middot; English &middot; Christmas rom-com</span>
+            <p>Two exes spend Christmas with the same family after learning that their new partners are siblings.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Thrillers &amp; horror</h2>
+        <ul class="movie-list" role="list">
+          <li>
+            <strong>Parasite</strong> (2019) <span class="movie-meta">&middot; Korean &middot; Thriller</span>
+            <p>A masterclass in storytelling about class and inequality. Bong Joon-ho's Palme d'Or and Oscar winner.</p>
+          </li>
+          <li>
+            <strong>Heretic</strong> (2024) <span class="movie-meta">&middot; English &middot; Psychological horror</span>
+            <p>Two young missionaries visit a man who turns their conversation about faith into a trap.</p>
+          </li>
+        </ul>
+      </section>
+
+      <p class="movie-outro">More coming soon &mdash; feel free to email me your recommendations!</p>
     </div>
-    <div class="accordion-body">
-
-      <div style="margin-bottom:1rem;">
-        <strong>The Lunchbox</strong> (2013) &mdash; Hindi &bull; Drama
-        <div style="font-size:0.92rem; margin-top:0.2rem;">
-          A mistaken lunchbox delivery leads to an unlikely correspondence
-          between a lonely housewife and a widower in Mumbai. Quietly beautiful.
-        </div>
-      </div>
-
-      <div style="margin-bottom:1rem;">
-        <strong>Piku</strong> (2015) &mdash; Hindi &bull; Drama / Comedy
-        <div style="font-size:0.92rem; margin-top:0.2rem;">
-          A warm, funny film about a working woman navigating life with her
-          eccentric aging father. One of the best Hindi films of the decade.
-        </div>
-      </div>
-
-      <div style="margin-bottom:1rem;">
-        <strong>Parasite</strong> (2019) &mdash; Korean &bull; Thriller
-        <div style="font-size:0.92rem; margin-top:0.2rem;">
-          A masterclass in storytelling about class and inequality.
-          Bong Joon-ho's Palme d'Or and Oscar winner.
-        </div>
-      </div>
-
-      <div style="margin-bottom:1rem;">
-        <strong>The White Tiger</strong> (2021) &mdash; English &bull; Drama
-        <div style="font-size:0.92rem; margin-top:0.2rem;">
-          A darkly funny and sharp look at class mobility and corruption in India.
-          Based on Aravind Adiga's Booker Prize-winning novel.
-        </div>
-      </div>
-
-      <div style="font-size:0.88rem; color:#5a5a5a; margin-top:1rem; font-style:italic;">
-        More coming soon &mdash; feel free to email me your recommendations!
-      </div>
-
-    </div>
-  </div>
+  </details>
 
 </div>
 
