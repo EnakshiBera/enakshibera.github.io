@@ -10,23 +10,26 @@
     .movie-recommendations > summary::-webkit-details-marker { display: none; }
     .movie-recommendations[open] > .accordion-body { display: block; }
     .movie-recommendations[open] .accordion-arrow { transform: rotate(180deg); }
-    #movie-recommendations { scroll-margin-top: 7rem; font-size: 1rem; }
-    #movie-recommendations > section + section {
-      border-top: 1px solid var(--border);
-      margin-top: 1.35rem;
-      padding-top: 1rem;
+    #movie-recommendations {
+      scroll-margin-top: 7rem;
+      font-size: 1rem;
+      line-height: 1.45;
     }
+    #movie-recommendations > section + section { margin-top: 0.95rem; }
     #movie-recommendations h2 {
-      color: var(--text);
-      font-size: 1.2rem;
+      background: #eef3f7;
+      border-inline-start: 3px solid var(--accent);
+      color: var(--accent);
+      font-size: 1.1rem;
       margin-bottom: 0.45rem;
+      padding: 0.25rem 0.5rem;
     }
     .movie-list { list-style: none; }
-    .movie-list li + li { margin-top: 0.8rem; }
+    .movie-list li + li { margin-top: 0.45rem; }
     .movie-list strong { color: var(--text); }
-    .movie-meta { font-size: 0.95rem; }
-    .movie-genre-note { margin-bottom: 0.55rem; }
-    .movie-outro { margin-top: 1.25rem; font-style: italic; }
+    .movie-meta { font-size: 0.9rem; }
+    .movie-genre-note { margin-bottom: 0.35rem; }
+    .movie-outro { margin-top: 0.85rem; font-style: italic; }
   </style>
 </head>
 <body>
@@ -152,11 +155,19 @@
             <strong>La La Land</strong> (2016) <span class="movie-meta">&middot; English &middot; Romantic musical</span>
             <p>An aspiring actress and a jazz pianist fall for each other while trying to build careers in Los Angeles.</p>
           </li>
+          <li>
+            <strong>Little Italy</strong> (2018) <span class="movie-meta">&middot; English &middot; Romantic comedy</span>
+            <p>Two childhood friends fall for each other while their families run rival pizzerias.</p>
+          </li>
+          <li>
+            <strong>Red, White &amp; Royal Blue</strong> (2023) <span class="movie-meta">&middot; English &middot; Romantic comedy</span>
+            <p>The U.S. president’s son and a British prince grow close after a public feud forces them to spend time together.</p>
+          </li>
         </ul>
       </section>
 
       <section>
-        <h2>Christmas movies</h2>
+        <h2>Christmas &amp; holiday movies</h2>
         <p class="movie-genre-note">I love Christmas movies.</p>
         <ul class="movie-list" role="list">
           <li>
@@ -166,6 +177,18 @@
           <li>
             <strong>Our Little Secret</strong> (2024) <span class="movie-meta">&middot; English &middot; Christmas rom-com</span>
             <p>Two exes spend Christmas with the same family after learning that their new partners are siblings.</p>
+          </li>
+          <li>
+            <strong>Falling for Christmas</strong> (2022) <span class="movie-meta">&middot; English &middot; Christmas rom-com</span>
+            <p>An heiress loses her memory in a skiing accident and spends Christmas with a lodge owner and his daughter.</p>
+          </li>
+          <li>
+            <strong>My Secret Santa</strong> (2025) <span class="movie-meta">&middot; English &middot; Christmas rom-com</span>
+            <p>A single mother disguises herself as Santa to land a job at a ski resort.</p>
+          </li>
+          <li>
+            <strong>Holidate</strong> (2020) <span class="movie-meta">&middot; English &middot; Holiday rom-com</span>
+            <p>Two strangers agree to be each other’s dates for every holiday, then fall for each other.</p>
           </li>
         </ul>
       </section>
@@ -180,6 +203,14 @@
           <li>
             <strong>Heretic</strong> (2024) <span class="movie-meta">&middot; English &middot; Psychological horror</span>
             <p>Two young missionaries visit a man who turns their conversation about faith into a trap.</p>
+          </li>
+          <li>
+            <strong>A Quiet Place</strong> (2018) <span class="movie-meta">&middot; English &middot; Sci-fi horror</span>
+            <p>A family survives in silence as creatures hunt by sound.</p>
+          </li>
+          <li>
+            <strong>Lights Out</strong> (2016) <span class="movie-meta">&middot; English &middot; Supernatural horror</span>
+            <p>A woman tries to protect her younger brother from a presence that appears in the dark.</p>
           </li>
         </ul>
       </section>
